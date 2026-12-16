@@ -1,4 +1,4 @@
-// Система автоматичного керування освітленням (ESP32 + Wi-Fi + MQTT)
+// Система автоматичного керування освітленням 
 #include <WiFi.h>
 #include <PubSubClient.h>
 
@@ -13,7 +13,7 @@ const int RELAY_OFF = LOW;
 // ---------- MQTT ----------
 const char* MQTT_HOST = "broker.hivemq.com";
 const int   MQTT_PORT = 1883;
-const char* BASE      = "Sydorenko_esp";   // <-- свій унікальний префікс
+const char* BASE      = "Sydorenko_esp";   
 
 String tStatus, tAck, tCmd;
 
@@ -21,7 +21,7 @@ WiFiClient wifiClient;
 PubSubClient mqtt(wifiClient);
 
 // ---------- Параметри системи ----------
-int darkThreshold = 2000;          // АЦП 0-4095, темно = велике значення
+int darkThreshold = 2000;          // АЦП 0-4095
 unsigned long offDelay = 10000;    // мс
 
 enum Mode { AUTO, MANUAL_ON, MANUAL_OFF };
@@ -135,7 +135,7 @@ void loop() {
   mqtt.loop();
   unsigned long now = millis();
 
-  // 1. Кнопка: AUTO -> ON -> OFF -> AUTO
+  // 1. Кнопка
   bool btn = digitalRead(BTN_PIN);
   if (btn == LOW && lastBtnState == HIGH && now - lastBtn > 200) {
     lastBtn = now;
