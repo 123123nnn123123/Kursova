@@ -35,7 +35,7 @@ void setup() {
 void loop() {
   unsigned long now = millis();
 
-  // 1. Кнопка: перемикання режимів AUTO -> ON -> OFF -> AUTO
+  // 1. Кнопка
   bool btn = digitalRead(BTN_PIN);
   if (btn == LOW && lastBtnState == HIGH && now - lastBtn > 200) {
     lastBtn = now;
